@@ -55,7 +55,7 @@ for (const era of ["modern", "legacy"] as const)
       await handler.close();
     });
     const catalog = await client.listTools();
-    assert.equal(catalog.tools.length, 14);
+    assert.equal(catalog.tools.length, 17);
     for (const tool of catalog.tools) {
       assert.equal(
         tool.inputSchema.type,
@@ -85,6 +85,28 @@ for (const era of ["modern", "legacy"] as const)
           notes: "User note",
           idempotencyKey: "item-operation-key",
         },
+      },
+      {
+        name: "add_domains_to_list",
+        arguments: {
+          listId: id,
+          domains: ["example.com", "vercel.com"],
+          notes: "Batch import",
+          idempotencyKey: "bulk-item-operation-key",
+        },
+      },
+      {
+        name: "search_technologies",
+        arguments: {
+          q: "shopify",
+          category: "ecommerce",
+          page: 1,
+          pageSize: 10,
+        },
+      },
+      {
+        name: "get_domain_history",
+        arguments: { domain: "vercel.com", limit: 20 },
       },
       {
         name: "create_csv_export",
@@ -137,6 +159,9 @@ for (const era of ["modern", "legacy"] as const)
         `/api/v1/enrich/lists/${id}`,
         "/api/v1/enrich/lists",
         `/api/v1/enrich/lists/${id}/items`,
+        `/api/v1/enrich/lists/${id}/items/bulk`,
+        "/api/v1/enrich/technologies",
+        "/api/v1/enrich/history",
         "/api/v1/enrich/exports",
         "/api/v1/enrich/exports",
         "/api/v1/enrich/exports",
@@ -146,14 +171,17 @@ for (const era of ["modern", "legacy"] as const)
     );
     assert.equal(calls[1]?.url.searchParams.get("page"), "2");
     assert.deepEqual(calls[3]?.body, invocations[3]?.arguments);
+    assert.equal(calls[6]?.url.searchParams.get("q"), "shopify");
+    assert.equal(calls[7]?.url.searchParams.get("domain"), "vercel.com");
     assert.equal(
-      (calls[7]?.body?.filters as Record<string, unknown>).country,
+      (calls[10]?.body?.filters as Record<string, unknown>).country,
       "DE",
     );
-    assert.equal(calls[9]?.url.searchParams.get("offsetBytes"), "65536");
+    assert.equal(calls[12]?.url.searchParams.get("offsetBytes"), "65536");
     for (const name of [
       "create_saved_list",
       "add_domain_to_list",
+      "add_domains_to_list",
       "create_csv_export",
     ])
       assert.equal(
@@ -167,7 +195,12 @@ for (const era of ["modern", "legacy"] as const)
         include: ["shopify", "wordpress"],
         matchMode: "any",
         language: "de",
-        pageFeatures: ["hasPricingPage"],
+        currency: "eur",
+        sortBy: "rank",
+        maxRank: 50000,
+        installedWithinDays: 30,
+        removedWithinDays: 14,
+        pageFeatures: ["hasPricingPage", "hasSpf", "hasDmarc"],
         hideExported: true,
         excludeListIds: [id],
       },
@@ -176,7 +209,15 @@ for (const era of ["modern", "legacy"] as const)
     const advancedQuery = calls.at(-1)!.url.searchParams;
     assert.equal(advancedQuery.get("match_mode"), "any");
     assert.equal(advancedQuery.get("language"), "de");
-    assert.equal(advancedQuery.get("page_features"), "hasPricingPage");
+    assert.equal(advancedQuery.get("currency"), "EUR");
+    assert.equal(advancedQuery.get("sort_by"), "rank");
+    assert.equal(advancedQuery.get("max_rank"), "50000");
+    assert.equal(advancedQuery.get("installed_within_days"), "30");
+    assert.equal(advancedQuery.get("removed_within_days"), "14");
+    assert.equal(
+      advancedQuery.get("page_features"),
+      "hasPricingPage,hasSpf,hasDmarc",
+    );
     assert.equal(advancedQuery.get("hide_exported"), "true");
     assert.equal(advancedQuery.get("exclude_list_ids"), id);
     const incremental = await client.callTool({

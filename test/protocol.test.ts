@@ -74,7 +74,9 @@ for (const mode of ["modern", "legacy"] as const) {
     assert.equal(h.wireMethods.includes("initialize"), mode === "legacy");
     assert.equal(h.wireMethods.includes("server/discover"), mode === "modern");
     const catalog = await h.client.listTools();
-    assert.equal(catalog.tools.length, 14);
+    assert.equal(catalog.tools.length, 17);
+    const prompts = await h.client.listPrompts();
+    assert.equal(prompts.prompts.length, 3);
     assert.equal(
       catalog.tools.find((tool) => tool.name === "enrich_domain")?.annotations
         ?.readOnlyHint,
@@ -103,6 +105,7 @@ for (const mode of ["modern", "legacy"] as const) {
       args.idempotencyKey,
     );
     assert.equal(calls[0]?.query.get("idempotencyKey"), args.idempotencyKey);
+    assert.equal(calls[0]?.query.get("waitMs"), "12000");
     assert.equal(calls[1]?.query.get("idempotencyKey"), args.idempotencyKey);
 
     await h.client.callTool({
@@ -241,7 +244,7 @@ for (const mode of ["modern", "legacy"] as const) {
       await client.close();
     });
     await client.connect(transport);
-    assert.equal((await client.listTools()).tools.length, 14);
+    assert.equal((await client.listTools()).tools.length, 17);
     assert.equal(
       client.getNegotiatedProtocolVersion(),
       mode === "modern" ? "2026-07-28" : "2025-11-25",
@@ -306,7 +309,7 @@ test("local HTTP authenticates every request and blocks foreign hosts/origins", 
   });
   t.after(() => client.close());
   await client.connect(transport);
-  assert.equal((await client.listTools()).tools.length, 14);
+  assert.equal((await client.listTools()).tools.length, 17);
   assert.equal(calls, 0);
   assert.equal(
     (await handler.fetch(new Request(url))).status,

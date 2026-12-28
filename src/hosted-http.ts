@@ -279,7 +279,7 @@ export function createHostedHttpHandler(
               return Response.json(
                 {
                   error:
-                    "Workspace access or a paid API-enabled plan is required.",
+                    "Workspace access or required plan entitlement is missing.",
                 },
                 { status: authResponse.status },
               );

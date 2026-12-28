@@ -12,7 +12,7 @@ Add this Streamable HTTP URL to a client that supports OAuth:
 https://mcp.glympt.com/mcp
 ```
 
-Sign into Glympt, choose an API-enabled paid workspace and consent to the requested scopes. Each client receives its own workspace authorization. Disconnect it under **Account settings → MCP connections** to revoke its access and refresh tokens.
+Sign into Glympt, choose a workspace (Free workspaces can connect using their monthly trial credits at 15 req/min; Pro and Business plans unlock full search filters and higher limits) and consent to the requested scopes. Each client receives its own workspace authorization. Disconnect it under **Account settings → MCP connections** to revoke its access and refresh tokens.
 
 Hosted OAuth requires no local installation or customer API key. Start with “Show my Glympt query balance and workspace limits.” See the [public setup guide](https://glympt.com/docs/mcp) for client-specific steps and current verification limits.
 
@@ -77,28 +77,33 @@ The npm file allowlist includes the compiled stdio adapter, public setup docs, l
 
 ## Tools and credits
 
-| Tool                   | Purpose                                           | Required scope                               | Query credits                    |
-| ---------------------- | ------------------------------------------------- | -------------------------------------------- | -------------------------------- |
-| `enrich_domain`        | Cached or queued domain enrichment                | `lookup:read`                                | One per normalized domain        |
-| `enrich_domains`       | Enrich an owned domain array                      | `bulk:write`                                 | One per unique normalized domain |
-| `get_lookup_job`       | Existing job/result                               | `lookup:read`                                | None                             |
-| `get_enrichment_batch` | Existing batch progress                           | `bulk:write`                                 | None                             |
-| `get_batch_results`    | Filtered batch result page                        | `bulk:write`                                 | None                             |
-| `search_domains`       | Filtered shared-database page                     | `lookup:read`                                | None                             |
-| `get_usage`            | Plan, balance, period and limits                  | `lookup:read`                                | None                             |
-| `list_saved_lists`     | Workspace list page                               | `lists:read`                                 | None                             |
-| `get_saved_list`       | Owned list and item page                          | `lists:read`                                 | None                             |
-| `create_saved_list`    | Create a list                                     | `lists:write`                                | None                             |
-| `add_domain_to_list`   | Save a domain and notes; does not scan            | `lists:write`                                | None                             |
-| `create_csv_export`    | Snapshot a completed upload, search or saved list | `exports:read`; also `lists:read` for a list | None                             |
-| `get_csv_export`       | Owned export status                               | `exports:read`                               | None                             |
-| `get_csv_export_chunk` | Exact bytes from a ready, unexpired CSV           | `exports:read`                               | None                             |
+| Tool                   | Purpose                                                                  | Required scope                               | Query credits                    |
+| ---------------------- | ------------------------------------------------------------------------ | -------------------------------------------- | -------------------------------- |
+| `enrich_domain`        | Cached or live domain enrichment (waits up to `waitSeconds` default 12s) | `lookup:read`                                | One per normalized domain        |
+| `enrich_domains`       | Enrich an owned domain array                                             | `bulk:write`                                 | One per unique normalized domain |
+| `get_lookup_job`       | Existing job/result                                                      | `lookup:read`                                | None                             |
+| `get_enrichment_batch` | Existing batch progress                                                  | `bulk:write`                                 | None                             |
+| `get_batch_results`    | Filtered batch result page                                               | `bulk:write`                                 | None                             |
+| `search_domains`       | Ranked, filtered shared-database page                                    | `lookup:read`                                | None                             |
+| `search_technologies`  | Search technology catalog for exact slugs and counts                     | `lookup:read`                                | None                             |
+| `get_domain_history`   | Domain install/change/removal timeline or recent technology events       | `lookup:read`                                | None                             |
+| `get_usage`            | Plan, balance, period and limits                                         | `lookup:read`                                | None                             |
+| `list_saved_lists`     | Workspace list page                                                      | `lists:read`                                 | None                             |
+| `get_saved_list`       | Owned list and item page                                                 | `lists:read`                                 | None                             |
+| `create_saved_list`    | Create a list                                                            | `lists:write`                                | None                             |
+| `add_domain_to_list`   | Save a domain and notes; does not scan                                   | `lists:write`                                | None                             |
+| `add_domains_to_list`  | Save up to 100 domains and notes in one idempotent call                  | `lists:write`                                | None                             |
+| `create_csv_export`    | Snapshot a completed upload, search or saved list                        | `exports:read`; also `lists:read` for a list | None                             |
+| `get_csv_export`       | Owned export status                                                      | `exports:read`                               | None                             |
+| `get_csv_export_chunk` | Exact bytes from a ready, unexpired CSV                                  | `exports:read`                               | None                             |
+
+Three built-in MCP prompts are also registered: `find_displacement_prospects`, `qualify_domain_list`, and `competitive_stack_audit`.
 
 All requests, including reads and polling, count toward the workspace API rate allowance. The API remains authoritative for query debits, refunds and ownership. MCP maintains no separate balance.
 
 Enrichment and list/export mutations require an `idempotencyKey` of 8–200 characters. Choose a stable unique key for each intended operation. After response loss, reuse **the same key with identical input**. A new key is a new operation and may charge again. The adapter never automatically retries a chargeable request. A timeout or transport cancellation does not imply that work was canceled or credits were refunded.
 
-Poll returned job or batch identifiers with backoff: 1s, 2s, 4s, then at least 5s. Stop at a terminal status. Hard technical failures before detection are refunded by the API’s ledger policy; valid fetches with no detected technology and cached API enrichment are chargeable.
+Poll returned job or batch identifiers with backoff: 1s, 2s, 4s, then at least 5s. Stop at a terminal status. Hard technical failures, bot challenges, and non-2xx blocks are automatically refunded by the API’s ledger policy; valid 200 fetches with no detected technology and cached API enrichment are chargeable.
 
 Export snapshots expire after seven days. Failed or expired snapshots replay their original operation; use a new key only when intentionally requesting a new export. CSV formula cells are escaped. Download chunks contain base64 bytes, not text fragments; decode and append in `nextOffsetBytes` order until `eof`. The default chunk is 48 KiB, maximum 64 KiB. There is currently no public CSV download link; clients reconstruct the file from authenticated chunks.
 

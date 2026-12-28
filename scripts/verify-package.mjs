@@ -186,7 +186,7 @@ try {
     );
     try {
       await client.connect(transport);
-      assert.equal((await client.listTools()).tools.length, 14);
+      assert.equal((await client.listTools()).tools.length, 17);
       assert.equal(
         requests,
         mode === "modern" ? 0 : mode === "legacy" ? 1 : 2,
@@ -205,7 +205,7 @@ try {
       );
       assert.ok(!diagnostics.includes(apiKey));
       console.log(
-        `${mode}: installed executable discovers 14 tools and calls mock usage with protocol-only stdout.`,
+        `${mode}: installed executable discovers 17 tools and calls mock usage with protocol-only stdout.`,
       );
     } finally {
       await client.close();

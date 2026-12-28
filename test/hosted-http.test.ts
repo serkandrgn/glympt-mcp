@@ -147,9 +147,24 @@ for (const mode of ["modern", "legacy"] as const)
     });
     assert.equal(denied.isError, true);
     assert.match(JSON.stringify(denied._meta), /insufficient_scope/);
+    const deniedBulkList = await a.callTool({
+      name: "add_domains_to_list",
+      arguments: {
+        listId: "00000000-0000-4000-8000-000000000001",
+        domains: ["example.com"],
+        idempotencyKey: "denied-bulk-list-key",
+      },
+    });
+    assert.equal(deniedBulkList.isError, true);
+    assert.match(JSON.stringify(deniedBulkList._meta), /insufficient_scope/);
+    const techSearch = await a.callTool({
+      name: "search_technologies",
+      arguments: { q: "shopify" },
+    });
+    assert.equal(techSearch.isError, undefined);
     assert.equal(
       calls.length,
-      1,
+      2,
       "Missing scopes must never reach the paid API",
     );
   });

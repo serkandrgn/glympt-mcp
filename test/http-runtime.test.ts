@@ -88,7 +88,7 @@ test("Node HTTP bridge reaches an isolated paid API with the original idempotenc
   );
   t.after(() => client.close());
   await client.connect(transport);
-  assert.equal((await client.listTools()).tools.length, 14);
+  assert.equal((await client.listTools()).tools.length, 17);
   const response = await client.callTool({
     name: "enrich_domain",
     arguments: {

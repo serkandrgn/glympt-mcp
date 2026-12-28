@@ -28,7 +28,7 @@ export const apiConfigSchema = z.object({
   apiKey: z
     .string()
     .regex(/^tk_live_[A-Za-z0-9_-]+$/, "A Glympt API key is required."),
-  timeoutMs: z.number().int().min(1).max(30_000).default(15_000),
+  timeoutMs: z.number().int().min(1).max(35_000).default(25_000),
   maxResponseBytes: z.number().int().min(1).max(1_048_576).default(262_144),
 });
 
