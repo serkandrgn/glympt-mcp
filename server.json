@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.serkandrgn/glympt",
   "title": "Glympt",
-  "description": "Domain technology enrichment, ranked prospect search, change history, bulk enrichment, saved lists and CSV exports.",
-  "version": "0.2.0",
+  "description": "Detect website technologies, track changes, rank prospects, enrich domains and export lists to CSV.",
+  "version": "0.3.0",
   "websiteUrl": "https://glympt.com/mcp",
   "repository": {
     "url": "https://github.com/serkandrgn/glympt-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@glympt/mcp",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "runtimeHint": "npx",
       "transport": { "type": "stdio" },
       "environmentVariables": [

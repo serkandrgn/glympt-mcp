@@ -1,6 +1,6 @@
 {
   "name": "@glympt/mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "description": "Glympt MCP adapter for domain technology enrichment, filtered prospecting, saved lists and CSV exports.",
   "homepage": "https://glympt.com/mcp",

@@ -23,13 +23,13 @@ Requires Node.js 22 or newer. Create a scoped API key in [Glympt API key setting
 Put `GLYMPT_API_KEY` in the server process environment using your client's private credential settings, then run:
 
 ```sh
-npx --yes @glympt/mcp@0.2.0
+npx --yes @glympt/mcp@0.3.0
 ```
 
 The executable is `glympt-mcp`. For an explicit persistent installation:
 
 ```sh
-npm install --global @glympt/mcp@0.2.0
+npm install --global @glympt/mcp@0.3.0
 glympt-mcp
 ```
 
@@ -40,7 +40,7 @@ A typical stdio client configuration is:
   "mcpServers": {
     "glympt": {
       "command": "npx",
-      "args": ["--yes", "@glympt/mcp@0.2.0"],
+      "args": ["--yes", "@glympt/mcp@0.3.0"],
       "env": {
         "GLYMPT_API_KEY": "tk_live_replace_with_your_key"
       }
@@ -129,7 +129,7 @@ Track acceptance in [the implementation plan](https://github.com/serkandrgn/glym
 
 ## Distribution
 
-Package version `0.2.0` (current local release target; `0.1.0` was the initial published baseline on [npm](https://www.npmjs.com/package/@glympt/mcp) and in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.serkandrgn%2Fglympt/versions/0.1.0)). Registry metadata is in `server.json`. See the [distribution status](https://github.com/serkandrgn/glympt-mcp/blob/main/docs/distribution.md) for verified public entries and directory submissions.
+[Glympt MCP on npm](https://www.npmjs.com/package/@glympt/mcp) ships the local stdio adapter. Version `0.3.0` includes 17 tools and 3 prompts. Registry metadata is in `server.json`. See the [distribution status](https://github.com/serkandrgn/glympt-mcp/blob/main/docs/distribution.md) for verified public entries and directory submissions.
 
 ## License
 
