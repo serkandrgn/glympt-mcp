@@ -131,22 +131,47 @@ export function createHostedHttpHandler(
       return createGlymptServer(
         {
           async request(path, options) {
-            const scope = path.startsWith("/api/v1/enrich/bulk")
-              ? "bulk:write"
-              : path.startsWith("/api/v1/enrich/lists")
-                ? options?.body
-                  ? "lists:write"
-                  : "lists:read"
-                : path.startsWith("/api/v1/enrich/exports")
-                  ? "exports:read"
-                  : "lookup:read";
-            if (!identity.scopes.includes(scope))
+            const requiredScopes: string[] = [];
+            if (path.startsWith("/api/v1/enrich/bulk")) {
+              requiredScopes.push("bulk:write");
+            } else if (path.startsWith("/api/v1/enrich/lists")) {
+              requiredScopes.push(options?.body ? "lists:write" : "lists:read");
+            } else if (path.startsWith("/api/v1/enrich/exports")) {
+              requiredScopes.push("exports:read");
+              const body =
+                options?.body && typeof options.body === "object"
+                  ? (options.body as {
+                      source?: unknown;
+                      filters?: { excludeListIds?: unknown[] };
+                    })
+                  : null;
+              if (
+                body?.source === "saved_list" ||
+                (body?.source === "domain_search" &&
+                  Array.isArray(body.filters?.excludeListIds) &&
+                  body.filters.excludeListIds.length > 0)
+              ) {
+                requiredScopes.push("lists:read");
+              }
+            } else {
+              requiredScopes.push("lookup:read");
+              if (
+                path.startsWith("/api/v1/enrich/search") &&
+                options?.query?.exclude_list_ids
+              ) {
+                requiredScopes.push("lists:read");
+              }
+            }
+            const missingScopes = requiredScopes.filter(
+              (scope) => !identity.scopes.includes(scope),
+            );
+            if (missingScopes.length > 0)
               throw new ApiFailure(
                 "MCP_INSUFFICIENT_SCOPE",
                 "Authorize the scope required by this tool.",
                 {
                   httpStatus: 403,
-                  authChallenge: `${challenge}, error="insufficient_scope", scope="${scope}"`,
+                  authChallenge: `${challenge}, error="insufficient_scope", scope="${requiredScopes.join(" ")}"`,
                 },
               );
             try {

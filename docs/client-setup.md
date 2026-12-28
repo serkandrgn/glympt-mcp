@@ -7,7 +7,7 @@ Updated 2026-10-04. These are setup instructions, not a claim that each applicat
 Requires Node.js 22 or newer and a scoped API key for an API-enabled paid Glympt workspace. No source checkout is needed. In the stdio server's private process environment set `GLYMPT_API_KEY`, then use:
 
 ```sh
-npx --yes @glympt/mcp@0.1.0
+npx --yes @glympt/mcp@0.2.0
 ```
 
 `GLYMPT_API_BASE_URL` defaults to `https://api.glympt.com`. The server does not automatically load `.env`. Never put a real API key in source control, shared configuration or chat prompts. Free CSV trial credits do not grant MCP/API access.
@@ -19,7 +19,7 @@ To use npx, merge this table into your private `~/.codex/config.toml` and start 
 ```toml
 [mcp_servers.glympt]
 command = "npx"
-args = ["--yes", "@glympt/mcp@0.1.0"]
+args = ["--yes", "@glympt/mcp@0.2.0"]
 env_vars = ["GLYMPT_API_KEY"]
 ```
 
@@ -28,7 +28,7 @@ See [Codex's official MCP configuration guide](https://learn.chatgpt.com/docs/ex
 Alternatively, install once in a private directory and keep the credential in a private environment file:
 
 ```sh
-npm install --prefix /absolute/private/glympt-adapter @glympt/mcp@0.1.0
+npm install --prefix /absolute/private/glympt-adapter @glympt/mcp@0.2.0
 codex mcp add glympt -- node --env-file=/absolute/private/glympt.env /absolute/private/glympt-adapter/node_modules/@glympt/mcp/dist/stdio.js
 ```
 
@@ -50,7 +50,7 @@ Merge this entry into your **private** global MCP configuration, such as `~/.cur
   "mcpServers": {
     "glympt": {
       "command": "npx",
-      "args": ["--yes", "@glympt/mcp@0.1.0"],
+      "args": ["--yes", "@glympt/mcp@0.2.0"],
       "env": {
         "GLYMPT_API_KEY": "tk_live_replace_with_your_key"
       }
@@ -66,7 +66,7 @@ If the client inherits the key from its private process environment, omit the `e
 With `GLYMPT_API_KEY` available in the client process's private environment:
 
 ```sh
-claude mcp add --transport stdio glympt -- npx --yes @glympt/mcp@0.1.0
+claude mcp add --transport stdio glympt -- npx --yes @glympt/mcp@0.2.0
 ```
 
 For hosted OAuth use `claude mcp add --transport http glympt-hosted https://mcp.glympt.com/mcp`, then authenticate through `/mcp`. The `--` separates client flags from the server command. Actual Claude Code CLI verification remains pending; see [Claude Code's MCP documentation](https://code.claude.com/docs/en/mcp).
@@ -120,7 +120,6 @@ Disconnect the authorized client in Glympt account settings and verify its next 
 Actual application checks cover OAuth connection and read-only usage. All 14 enrichment/list/export workflows were exercised separately through the production API-key SDK runner; the full workflow matrix was not run inside every application.
 
 Cursor desktop 3.23.12 passed OAuth, 14-tool discovery and get_usage in Agent mode. Claude Code remains separately unverified. Temporary acceptance grants were revoked after testing.
-
 
 ### Prospecting filters and incremental exports
 

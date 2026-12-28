@@ -89,7 +89,7 @@ export class GlymptApiClient {
         headers: {
           Authorization: `Bearer ${this.config.apiKey}`,
           Accept: "application/json",
-          "User-Agent": "glympt-mcp/0.1.0",
+          "User-Agent": "glympt-mcp/0.2.0",
           "x-request-id": randomUUID(),
           ...(this.gatewaySecret
             ? { "x-mcp-gateway-secret": this.gatewaySecret }

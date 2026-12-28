@@ -3,7 +3,7 @@
   "name": "io.github.serkandrgn/glympt",
   "title": "Glympt",
   "description": "Paid domain technology enrichment, prospect search, bulk enrichment, saved lists and CSV exports.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://glympt.com/mcp",
   "repository": {
     "url": "https://github.com/serkandrgn/glympt-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@glympt/mcp",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "runtimeHint": "npx",
       "transport": { "type": "stdio" },
       "environmentVariables": [

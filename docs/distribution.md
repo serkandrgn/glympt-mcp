@@ -1,6 +1,6 @@
 # MCP distribution
 
-Release target: `@glympt/mcp@0.1.0`, executable `glympt-mcp`, Node.js 22+.
+Release target: `@glympt/mcp@0.2.0` (live published baseline: `0.1.0`), executable `glympt-mcp`, Node.js 22+.
 Registry identity: `io.github.serkandrgn/glympt`.
 
 ## Publication status
