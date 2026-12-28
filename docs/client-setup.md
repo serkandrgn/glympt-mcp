@@ -10,7 +10,7 @@ Requires Node.js 22 or newer and a scoped API key for an API-enabled paid Glympt
 npx --yes @glympt/mcp@0.2.0
 ```
 
-`GLYMPT_API_BASE_URL` defaults to `https://api.glympt.com`. The server does not automatically load `.env`. Never put a real API key in source control, shared configuration or chat prompts. Free CSV trial credits do not grant MCP/API access.
+`GLYMPT_API_BASE_URL` defaults to `https://api.glympt.com`. The server does not automatically load `.env`. Never put a real API key in source control, shared configuration or chat prompts. Free workspaces can connect via Hosted OAuth (25 monthly trial credits at 15 req/min), while the local API-key stdio adapter requires Pro, Business, or an eligible custom plan.
 
 ### Codex
 
@@ -77,7 +77,7 @@ The repository still supports `pnpm install --frozen-lockfile`, `pnpm build`, an
 
 ## Hosted clients
 
-The hosted service must be reachable through public HTTPS. Each user signs into Glympt, selects an API-enabled paid workspace and explicitly grants scopes. The connector receives its own OAuth access; it does not use a shared Glympt API key. The MCP resource URL must exactly match the configured URL, including `/mcp`.
+The hosted service must be reachable through public HTTPS. Each user signs into Glympt, selects a workspace (Free workspaces can connect using their 25 monthly trial credits at 15 req/min; Pro and Business unlock full filters, exports, and higher limits) and explicitly grants scopes. The connector receives its own OAuth access; it does not use a shared Glympt API key. The MCP resource URL must exactly match the configured URL, including `/mcp`.
 
 ### ChatGPT
 
@@ -123,6 +123,6 @@ Cursor desktop 3.23.12 passed OAuth, 14-tool discovery and get_usage in Agent mo
 
 ### Prospecting filters and incremental exports
 
-`search_domains` accepts `matchMode` (`all` or `any`), observed `language`, exact `schemaType`, positive `pageFeatures` (`hasPricingPage`, `hasDocsPage`, `hasLogin`, `hasCareersPage`), `domainQuery`, `category`, `technologyCountMin`, `scannedWithinDays`, `hideExported`, and `excludeListIds`. List exclusions require `lists:read` scope. Page signals require a usable recent homepage observation, defaulting to 30 days. These are observations, not verified business attributes.
+`search_domains` accepts `matchMode` (`all` or `any`), `sortBy` (`rank`, `recent`, `technologies`, `domain`), `maxRank`, `currency`, `installedWithinDays`, `removedWithinDays`, observed `language`, exact `schemaType`, positive `pageFeatures` (`hasPricingPage`, `hasDocsPage`, `hasLogin`, `hasCareersPage`, `hasSignup`, `hasContactPage`, `hasBlog`, `hasSpf`, `hasDmarc`, `hasHsts`, `adsTxtPresent`), `domainQuery`, `category`, `technologyCountMin`, `scannedWithinDays`, `hideExported`, and `excludeListIds`. Call `search_technologies` first to confirm exact slugs, and `get_domain_history` to inspect install/change/removal timelines. List exclusions require `lists:read` scope. Page signals require a usable recent homepage observation, defaulting to 30 days. These are observations, not verified business attributes.
 
 The same reusable filters can be passed to a `domain_search` CSV export. For a `saved_list` export, `onlyNew: true` exports list entries not included in earlier successful exports of that list. Tracking starts with exports created after this feature is enabled. Neither operation consumes additional enrichment credits; plan limits, request rates, scopes, and workspace ownership still apply.

@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.serkandrgn/glympt",
   "title": "Glympt",
-  "description": "Paid domain technology enrichment, prospect search, bulk enrichment, saved lists and CSV exports.",
+  "description": "Domain technology enrichment, ranked prospect search, change history, bulk enrichment, saved lists and CSV exports.",
   "version": "0.2.0",
   "websiteUrl": "https://glympt.com/mcp",
   "repository": {

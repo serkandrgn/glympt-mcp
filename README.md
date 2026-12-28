@@ -1,6 +1,6 @@
 # Glympt MCP
 
-Glympt MCP exposes paid technographic enrichment, filtered prospect search, saved lists and CSV snapshots through the official TypeScript SDK v2. It supports the stateless 2026-07-28 protocol and the SDK’s 2025-11-25 compatibility mode.
+Glympt MCP exposes technographic enrichment, ranked prospect search, technology change history, saved lists and CSV snapshots through the official TypeScript SDK v2. It supports the stateless 2026-07-28 protocol and the SDK’s 2025-11-25 compatibility mode.
 
 Both connection paths are implemented: API-key stdio for developer clients, and hosted OAuth with explicit Glympt workspace consent. Production API-key workflows, hosted OAuth discovery/refresh/disconnect, and actual ChatGPT, Claude web and Codex usage calls have been verified. Cursor desktop 3.23.12 also passed OAuth, 14-tool discovery and an actual usage call after the loopback registration fix was deployed. Claude Code remains unverified.
 
@@ -18,7 +18,7 @@ Hosted OAuth requires no local installation or customer API key. Start with “S
 
 ## Local stdio adapter
 
-Requires Node.js 22 or newer. Create a scoped API key in [Glympt API key settings](https://glympt.com/dashboard/user/api-keys) for an API-enabled paid workspace. Pro, Business and eligible custom plans support API access. Free CSV trial credits do not grant API or MCP access.
+Requires Node.js 22 or newer. Create a scoped API key in [Glympt API key settings](https://glympt.com/dashboard/user/api-keys) for an API-enabled paid workspace. Pro, Business and eligible custom plans support raw API keys and the local stdio adapter. Free workspaces can connect via Hosted OAuth using their 25 monthly trial credits (15 req/min).
 
 Put `GLYMPT_API_KEY` in the server process environment using your client's private credential settings, then run:
 
@@ -111,7 +111,7 @@ Technology filters use slugs such as `shopify`, `wordpress` and `cloudflare`. Pa
 
 ## Verification status
 
-- Local SDK tests cover all 14 tools under modern and legacy revisions, executable stdio, per-request hosted identity isolation, scopes, bounded responses and credential redaction.
+- Local SDK tests cover all 17 tools and 3 workflow prompts under modern and legacy revisions, executable stdio, per-request hosted identity isolation, scopes, bounded responses and credential redaction.
 - Fresh isolated migrations through 0041, 230 backend unit tests, 15 OAuth/API workflow tests, 112 existing backend regressions and 27 credit recovery checks pass.
 - The frontend production build and local browser sign-in, workspace consent, PKCE exchange and disconnect verification pass.
 - Production API-key stdio verification passes: all 14 tools invoked with SDK protocol 2026-07-28, a legacy 2025-11-25 connection, a real worker scan, duplicate/replay billing, saved lists, CSV chunk reconstruction and a DNS-failure refund. The test used two net query credits.

@@ -25,7 +25,7 @@ An accepted submission is not a live listing. Confirm each public entry before c
 
 **Description:** Glympt connects MCP clients to a technographic data platform for developers, agencies and small sales teams. Detect technologies on domains, enrich domain arrays, follow batch progress, and search currently indexed websites by included/excluded technologies, confidence, scan freshness and estimated country. Build workspace prospect lists, export CSV snapshots, retrieve authenticated export chunks, and check usage and query credits.
 
-Connect directly to `https://mcp.glympt.com/mcp` through hosted OAuth, or run the npm stdio adapter with your own scoped `GLYMPT_API_KEY`. Both require an API-enabled paid Glympt workspace (Pro, Business or an eligible custom plan); the Free dashboard CSV trial does not grant API/MCP access. Hosted authorization belongs to each user and selected workspace. No shared customer credential is used.
+Connect directly to `https://mcp.glympt.com/mcp` through hosted OAuth (available on Free workspaces using 25 monthly trial credits at 15 req/min, as well as Pro, Business, and custom plans), or run the npm stdio adapter with your own scoped `GLYMPT_API_KEY` (requires an API-enabled paid plan). Hosted authorization belongs to each user and selected workspace. No shared customer credential is used.
 
 Enrichment spends one query credit per unique normalized domain, including API cache hits. Reads, saved-list actions and exports do not spend enrichment credits; all product requests count toward workspace rate limits. Mutations require stable idempotency keys. The Glympt API owns entitlements, scopes, ownership, credits and refunds.
 
@@ -41,7 +41,7 @@ Geography is estimated from website signals. Results include confidence and scan
 
 **Hosted transport:** Streamable HTTP, OAuth. No static bearer header or dashboard API key.
 
-**Local transport:** stdio, `npx --yes @glympt/mcp@0.1.0`, secret `GLYMPT_API_KEY`, optional `GLYMPT_API_BASE_URL` (default `https://api.glympt.com`).
+**Local transport:** stdio, `npx --yes @glympt/mcp@0.2.0`, secret `GLYMPT_API_KEY`, optional `GLYMPT_API_BASE_URL` (default `https://api.glympt.com`).
 
 ## Target selection and requirements
 
